@@ -1,0 +1,37 @@
+{
+ "T1_yalniz_halka (dron vs kus)": {
+  "acc": 0.533,
+  "auc": 0.518,
+  "n_train": 6000,
+  "n_test": 600,
+  "not": "beklenen ~0.50; >0.62 sızıntı şüphesi"
+ },
+ "T2_yalniz_stil (dron vs kus)": {
+  "acc": 0.592,
+  "auc": 0.606,
+  "n_train": 6000,
+  "n_test": 600,
+  "not": "beklenen <~0.62"
+ },
+ "T4_tum_oznitelik (dron vs kus)": {
+  "acc": 0.645,
+  "auc": 0.706,
+  "n_train": 6000,
+  "n_test": 600,
+  "not": "bilgi; yüksek olması normal"
+ },
+ "T3_dogal_vs_yapistirma_dron (AUC)": {
+  "acc": 0.613,
+  "auc": 0.834,
+  "n_train": 4473,
+  "n_test": 2438,
+  "not": "AUC>0.75: yapıştırma izi var; doğal izlerde sapma riski"
+ },
+ "T3b_dogal_vs_yapistirma_dron, yalniz_halka": {
+  "acc": 0.535,
+  "auc": 0.77,
+  "n_train": 4473,
+  "n_test": 2438,
+  "not": "arka planı doğal mı görünüyor"
+ }
+}

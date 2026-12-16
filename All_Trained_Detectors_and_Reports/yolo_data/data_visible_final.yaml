@@ -1,0 +1,7 @@
+# val burada sadece izleme amaçlıdır (train ile örtüşür) - DEĞERLENDİRME İÇİN KULLANMA, test'i kullan
+path: /home/omer/Masaüstü/aa/All_Trained_Detectors_and_Reports/yolo_data/visible
+train: [images/train, images/val]
+val: images/val
+test: images/test
+names:
+  0: uav

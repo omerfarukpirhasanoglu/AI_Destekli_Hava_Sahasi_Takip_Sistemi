@@ -1,0 +1,34 @@
+# Örnek senaryo. Çalıştır:  python -m sim.run_scenario scenarios/ornek.yaml --out runs/ornek
+name: ornek_gunduz_gece
+dataset_root: "../../drone detect"          # <-- kendi veri klasörün (içinde train/ val/ test/)
+sensors: [infrared, visible]               # ikisi aynı sanal zaman çizelgesinde birlikte akar
+gap_s: 30                                  # klipler arası boşluk (sanal saniye)
+
+detector:
+  mode: onnx                               # onnx (canlı model) | cache (onnx çıktısının kaydı) | noisy (üstüne kontrollü hata)
+  onnx:
+    provider: cuda                         # cuda: GPU ŞART (yoksa koşu hata verir) | auto: CUDA yoksa uyarıyla CPU'ya düşer | cpu
+    conf: 0.05                             # tespit KABUL tabanı. tracker.det_thr bunun altına inemez (uyarı verilir)
+    iou: 0.7
+  # mode: cache                            # önce: python -m sim.make_det_cache scenarios/ornek.yaml --out scenarios/caches/v1
+  # cache_dir: caches/v1                   # <cache_dir>/<infrared|visible>/<sekans>.json.gz   (senaryo dosyasına göre)
+  # mode: noisy
+  # base: cache                            # hata, cache ya da onnx'in üstüne eklenir (varsayılan cache)
+  # cache_dir: caches/v1
+  # noise:
+  #   miss_rate: 0.15                      # kareların ~%15'i kaçırılır
+  #   mean_burst: 8                        # kaçırmalar ortalama 8 kare süren patlamalar halinde (gerçeğe daha yakın)
+  #   jitter: 0.1                          # kutu kayması (kutu boyutuna oranla)
+  #   fa_per_hour: 20                      # saatte ~20 kısa sahte tespit
+  #   seed: 0
+
+tracker:
+  det_thr: 0.25                            # bunun altındaki tespitler yok sayılır
+  confirm_hits: 3                          # alarm için art arda en az 3 tespit
+  max_age: 20                              # 20 kare (1 sn) tespit gelmezse iz kapanır
+
+# Dedektörün hiç görmediği test sekansları. Sekans adı tırnaksız yazılabilir.
+clips:
+  - 20190925_111757_1_1                    # gündüz, kolay
+  - 20190925_124000_1_5                    # gündüz, TC-HARD
+  - 20190925_200805_1_1                    # gece

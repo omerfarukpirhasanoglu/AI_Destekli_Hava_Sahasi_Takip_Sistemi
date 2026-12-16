@@ -1,0 +1,9 @@
+# Çekirdek (simülasyon + sunucu)
+fastapi
+uvicorn
+opencv-python-headless
+pyyaml
+numpy
+onnxruntime-gpu
+nvidia-cudnn-cu13
+nvidia-ml-py

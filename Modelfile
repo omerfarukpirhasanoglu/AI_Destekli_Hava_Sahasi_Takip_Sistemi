@@ -1,0 +1,17 @@
+FROM ./google_gemma-4-E2B-it-Q4_K_M.gguf
+
+SYSTEM "Sen Türkçe konuşan yardımcı bir asistansın. Düşünme sürecini yazma, doğrudan soruya odaklanarak net ve akıcı Türkçe cevap ver."
+
+TEMPLATE """<start_of_turn>system
+{{ .System }}<end_of_turn>
+<start_of_turn>user
+{{ .Prompt }}<end_of_turn>
+<start_of_turn>model
+<|thought|>
+<|end_thought|>
+{{ .Response }}<end_of_turn>
+"""
+
+PARAMETER num_ctx 8192
+PARAMETER stop "<start_of_turn>"
+PARAMETER stop "<end_of_turn>"

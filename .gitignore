@@ -1,0 +1,57 @@
+# ── Airwatch .gitignore ───────────────────────────────────────────────
+# Depoya yalnızca kod, küçük modeller (ONNX/PT, ≤10 MB), raporlar ve
+# ekran görüntüleri girer. Veri setleri, dil modeli ve üretilen çıktılar girmez.
+
+# Dil modeli (3,4 GB; GitHub dosya sınırı 100 MB). README'deki kurulumdan bakın.
+*.gguf
+
+# Python ortamı ve önbellekler
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Ham veri setleri (Anti-UAV ve kuş verisi; kendi lisanslarına tabidir)
+/drone detect/
+/birddata/
+/All_Trained_Detectors_and_Reports/yolo_data/
+# yolo_data içindeki veri tanımları (yaml) korunur
+!/All_Trained_Detectors_and_Reports/yolo_data/
+/All_Trained_Detectors_and_Reports/yolo_data/*
+!/All_Trained_Detectors_and_Reports/yolo_data/*.yaml
+
+# Sınıflandırıcı kırpma veri setleri (Anti-UAV'den türetilmiş görüntüler).
+# Özetler, manifestler ve kontak sayfaları (kontak_*.jpg) korunur.
+/All_Trained_Classification_Models_and_Reports/classifier/veri/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/train/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/val/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/test/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/dogal/
+/All_Trained_Classification_Models_and_Reports/zor_neg/train/
+/All_Trained_Classification_Models_and_Reports/zor_neg/val/
+/All_Trained_Classification_Models_and_Reports/zor_neg/test/
+/All_Trained_Classification_Models_and_Reports/zor_neg/det_dron/
+/All_Trained_Classification_Models_and_Reports/zor_neg/gercek_kus/
+/All_Trained_Classification_Models_and_Reports/zor_neg/_inceleme/
+/All_Trained_Classification_Models_and_Reports/zor_neg/_cikarilan/
+
+# Çalışma zamanı çıktıları: koşular, olay/ölçüm veritabanları, dedektör önbellekleri
+/Çalıştırma Ortamı/runs/
+/Çalıştırma Ortamı/scenarios/caches/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+
+# Yedekler ve editör/sistem dosyaları
+*.yedek*
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

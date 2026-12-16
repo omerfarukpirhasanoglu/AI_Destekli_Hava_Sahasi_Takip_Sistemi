@@ -1,0 +1,198 @@
+{
+ "argumanlar": {
+  "veri": "sv_tam_gri",
+  "ad": "gri_v2",
+  "calisma": "egitim_calisma",
+  "model": "yolo26n-cls.pt",
+  "epochs": 40,
+  "patience": 12,
+  "imgsz": 96,
+  "batch": 128,
+  "workers": 4,
+  "seed": 0,
+  "zor_carpan": 4,
+  "device": null,
+  "scale": 0.2,
+  "zor_temiz": "zor_neg",
+  "kus_carpan": 8,
+  "gri": true,
+  "gece_esik": 40,
+  "label_smoothing": 0.05,
+  "dropout": 0.1
+ },
+ "veri_ozeti": {
+  "train/diger": {
+   "dosya": 3000,
+   "carpan_ek": 0,
+   "eski_zor_atilan": 126
+  },
+  "train/dron": {
+   "dosya": 3000,
+   "carpan_ek": 0
+  },
+  "train/kus": {
+   "dosya": 3000,
+   "carpan_ek": 0
+  },
+  "val/diger": {
+   "dosya": 353,
+   "carpan_ek": 0
+  },
+  "val/dron": {
+   "dosya": 300,
+   "carpan_ek": 0
+  },
+  "val/kus": {
+   "dosya": 300,
+   "carpan_ek": 0
+  },
+  "test/diger": {
+   "dosya": 627,
+   "carpan_ek": 0
+  },
+  "test/dron": {
+   "dosya": 300,
+   "carpan_ek": 0
+  },
+  "test/kus": {
+   "dosya": 300,
+   "carpan_ek": 0
+  },
+  "temiz/zor(diger)": {
+   "kaynak": 318,
+   "gece_atilan": 249,
+   "eklenen": 69,
+   "carpan": 4
+  },
+  "temiz/gercek_kus(kus)": {
+   "kaynak": 6,
+   "gece_atilan": 0,
+   "eklenen": 6,
+   "carpan": 8
+  }
+ },
+ "uretim_ozet": {
+  "argumanlar": {
+   "anti": "drone detect",
+   "kus": "birddata",
+   "kus_liste": "envanter_kus/kus_secilen.txt",
+   "out": "sv_tam_gri",
+   "size": 96,
+   "per_seq": 16,
+   "bg_per_seq": 4,
+   "n_train": 3000,
+   "n_val": 300,
+   "n_test": 300,
+   "seed": 0,
+   "max_seq": 0,
+   "no_sharp_match": false,
+   "gri": true,
+   "gece": "at",
+   "gece_esik": 40,
+   "zor_negatif": "zor_neg"
+  },
+  "sayilar": {
+   "dogal/train/dron": 1473,
+   "ana/train/dron": 3000,
+   "ana/train/kus": 3000,
+   "ana/train/diger": 3126,
+   "dogal/val/dron": 671,
+   "ana/val/dron": 300,
+   "ana/val/kus": 300,
+   "ana/val/diger": 353,
+   "dogal/test/dron": 1167,
+   "ana/test/dron": 300,
+   "ana/test/kus": 300,
+   "ana/test/diger": 627
+  },
+  "dron_kutu_px_p10_p50_p90": {
+   "train": [
+    72.0,
+    123.0,
+    225.0
+   ],
+   "val": [
+    74.0,
+    133.0,
+    220.0
+   ],
+   "test": [
+    83.0,
+    131.0,
+    209.0
+   ]
+  },
+  "keskinlik_p10_p50_p90": {
+   "train/dogal": [
+    0.1391,
+    0.2668,
+    0.4818
+   ],
+   "train/dron": [
+    0.0,
+    0.1948,
+    0.8265
+   ],
+   "train/kus": [
+    0.0,
+    0.2578,
+    0.7061
+   ],
+   "val/dogal": [
+    0.1549,
+    0.2772,
+    0.4851
+   ],
+   "val/dron": [
+    0.0,
+    0.2162,
+    1.259
+   ],
+   "val/kus": [
+    0.0,
+    0.2428,
+    1.2006
+   ],
+   "test/dogal": [
+    0.1499,
+    0.2834,
+    0.549
+   ],
+   "test/dron": [
+    0.0,
+    0.2325,
+    0.9803
+   ],
+   "test/kus": [
+    0.0,
+    0.2844,
+    0.733
+   ]
+  },
+  "maske_reddi": {
+   "train/kus": 1238,
+   "test/kus": 142,
+   "val/kus": 142,
+   "train/dron": 268,
+   "val/dron": 93,
+   "test/dron": 218
+  },
+  "gece": {
+   "train/bg_gece": 86,
+   "train/dron_gece": 1087,
+   "train/zor_gece": 249,
+   "val/bg_gece": 47,
+   "val/dron_gece": 401,
+   "val/zor_gece": 125,
+   "test/bg_gece": 12,
+   "test/dron_gece": 289,
+   "test/zor_gece": 173
+  }
+ },
+ "surumler": {
+  "ultralytics": "8.4.193",
+  "torch": "2.15.0+cu132",
+  "python": "3.14.10"
+ },
+ "cihaz": "0"
+}

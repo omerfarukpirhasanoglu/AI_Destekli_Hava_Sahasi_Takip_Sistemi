@@ -1,0 +1,6 @@
+path: /home/omer/Masaüstü/aa/All_Trained_Detectors_and_Reports/yolo_data/visible
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: uav
