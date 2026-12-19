@@ -1,0 +1,47 @@
+
+durum: ONAYSIZ ÖRNEK
+onaylayan: null
+prosedurler:
+  - id: yaklasan_iz
+    baslik: Kameraya yaklaşan iz
+    durumlar: [yaklasan, aktif]
+    anahtar: [yaklaş, yakın, büyüyor]
+    adimlar:
+      - İzi görüntü üzerinde gözle doğrula; kutunun gerçekten bir hava aracını çevrelediğini kontrol et.
+      - Varsa diğer sensörün (kızılötesi / görünür) aynı zaman aralığındaki görüntüsünü kontrol et.
+      - İz numarasını, saatini ve gözlemini asistana not olarak düşür.
+      - Vardiya amirini iz numarası ve saatle bilgilendir.
+      - Sonraki adımlar için birimin yazılı talimatını izle; karar yetkisi amire aittir.
+  - id: aktif_iz
+    baslik: Yeni / aktif onaylı iz
+    durumlar: [aktif]
+    anahtar: [yeni iz, aktif, alarm]
+    adimlar:
+      - İzi görüntü üzerinde gözle doğrula.
+      - Asistandan izin özetini ve önceki parçalarını iste ("Bu iz daha önce de geldi mi?").
+      - İz zayıfsa (kısa, düşük güven) olası yanlış alarm olarak not düş ve izlemeye devam et.
+      - İz sürüyorsa ve yaklaşıyorsa "Kameraya yaklaşan iz" prosedürüne geç.
+  - id: olasi_yanlis_alarm
+    baslik: Çok sayıda kısa / zayıf iz (olası yanlış alarm)
+    durumlar: [yanlis_alarm]
+    anahtar: [yanlış alarm, sahte, çok iz, zayıf]
+    adimlar:
+      - Zayıf izleri görüntü üzerinde tek tek kontrol et (kuş, böcek, parlama, bulut kenarı olabilir).
+      - Doğrulanan yanlış alarmları asistana not olarak düşür.
+      - Durum sürerse eşik ayarının gözden geçirilmesi için teknik sorumluya bildir; eşiği kendin değiştirme.
+  - id: sistem_uyarisi
+    baslik: Dedektör / sensör uyarısı
+    durumlar: [sistem_uyarisi]
+    anahtar: [uyarı, dedektör, cpu, sensör, arıza, çalışmıyor]
+    adimlar:
+      - Uyarı metnini ve saatini not et.
+      - Görüntü akışının sürdüğünü ve karelerin güncellendiğini kontrol et.
+      - Teknik sorumluyu bilgilendir; sorun giderilene kadar izleri gözle doğrulamaya ağırlık ver.
+  - id: rutin_izleme
+    baslik: Rutin izleme (aktif iz yok)
+    durumlar: [rutin]
+    anahtar: [rutin, sakin, yok]
+    adimlar:
+      - Ekranı ve sistem uyarılarını düzenli aralıklarla kontrol et.
+      - Asistandan periyodik durum özeti iste ("Şu an ne var?").
+      - Vardiya sonunda asistandan devir raporu taslağı iste ve gözden geçirerek onayla.

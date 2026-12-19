@@ -1,0 +1,118 @@
+{
+ "argumanlar": {
+  "anti": "drone detect",
+  "kus": "birddata",
+  "kus_liste": "envanter_kus/kus_secilen.txt",
+  "out": "sv_tam_renk",
+  "size": 96,
+  "per_seq": 16,
+  "bg_per_seq": 4,
+  "n_train": 3000,
+  "n_val": 300,
+  "n_test": 300,
+  "seed": 0,
+  "max_seq": 0,
+  "no_sharp_match": false,
+  "gri": false,
+  "gece": "at",
+  "gece_esik": 40,
+  "zor_negatif": "zor_neg"
+ },
+ "sayilar": {
+  "dogal/train/dron": 1473,
+  "ana/train/dron": 3000,
+  "ana/train/kus": 3000,
+  "ana/train/diger": 3126,
+  "dogal/val/dron": 671,
+  "ana/val/dron": 300,
+  "ana/val/kus": 300,
+  "ana/val/diger": 353,
+  "dogal/test/dron": 1167,
+  "ana/test/dron": 300,
+  "ana/test/kus": 300,
+  "ana/test/diger": 627
+ },
+ "dron_kutu_px_p10_p50_p90": {
+  "train": [
+   72.0,
+   123.0,
+   225.0
+  ],
+  "val": [
+   74.0,
+   133.0,
+   220.0
+  ],
+  "test": [
+   83.0,
+   131.0,
+   209.0
+  ]
+ },
+ "keskinlik_p10_p50_p90": {
+  "train/dogal": [
+   0.1391,
+   0.2668,
+   0.4818
+  ],
+  "train/dron": [
+   0.0,
+   0.1948,
+   0.8265
+  ],
+  "train/kus": [
+   0.0,
+   0.2578,
+   0.7061
+  ],
+  "val/dogal": [
+   0.1549,
+   0.2772,
+   0.4851
+  ],
+  "val/dron": [
+   0.0,
+   0.2162,
+   1.259
+  ],
+  "val/kus": [
+   0.0,
+   0.2428,
+   1.2006
+  ],
+  "test/dogal": [
+   0.1499,
+   0.2834,
+   0.549
+  ],
+  "test/dron": [
+   0.0,
+   0.2325,
+   0.9803
+  ],
+  "test/kus": [
+   0.0,
+   0.2844,
+   0.733
+  ]
+ },
+ "maske_reddi": {
+  "train/kus": 1238,
+  "test/kus": 142,
+  "val/kus": 142,
+  "train/dron": 268,
+  "val/dron": 93,
+  "test/dron": 218
+ },
+ "gece": {
+  "train/bg_gece": 86,
+  "train/dron_gece": 1087,
+  "train/zor_gece": 249,
+  "val/bg_gece": 47,
+  "val/dron_gece": 401,
+  "val/zor_gece": 125,
+  "test/bg_gece": 12,
+  "test/dron_gece": 289,
+  "test/zor_gece": 173
+ }
+}

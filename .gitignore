@@ -1,0 +1,64 @@
+# Dil modeli (3,4 GB; GitHub dosya sınırı 100 MB). README'deki kurulumdan bakın.
+*.gguf
+# Python ortamı ve önbellekler
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dedektör: veri hazırlama, eğitim, ONNX dışa aktarma, değerlendirme, PT↔ONNX karşılaştırma
+/All_Trained_Detectors_and_Reports/*.py
+# Sınıflandırıcı: kırpma üretme, etiketleme, eğitim, değerlendirme, kalibrasyon, paketleme
+/All_Trained_Classification_Models_and_Reports/*.py
+/All_Trained_Classification_Models_and_Reports/onnx/*.py
+# İlk ince ayar denemesinin sentetik veri üretimi
+/mock_db.py
+/schema.py
+/spec_sampler.py
+/tools.py
+/specs.jsonl
+
+# weights/ içindeki best.onnx dosyaları
+*.pt
+/All_Trained_Detectors_and_Reports/*/weights/
+
+# Veri setleri
+/All_Trained_Detectors_and_Reports/yolo_data/
+
+# Özetler, manifestler ve kontak sayfaları
+/All_Trained_Classification_Models_and_Reports/classifier/veri/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/train/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/val/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/test/
+/All_Trained_Classification_Models_and_Reports/sv_tam_*/dogal/
+/All_Trained_Classification_Models_and_Reports/zor_neg/train/
+/All_Trained_Classification_Models_and_Reports/zor_neg/val/
+/All_Trained_Classification_Models_and_Reports/zor_neg/test/
+/All_Trained_Classification_Models_and_Reports/zor_neg/det_dron/
+/All_Trained_Classification_Models_and_Reports/zor_neg/gercek_kus/
+/All_Trained_Classification_Models_and_Reports/zor_neg/_inceleme/
+/All_Trained_Classification_Models_and_Reports/zor_neg/_cikarilan/
+
+# Çalışma zamanı çıktıları
+/Çalıştırma Ortamı/DEGISIKLIKLER.md
+/Çalıştırma Ortamı/OZET_2026-12-03.md
+/Çalıştırma Ortamı/UI_SOZLESME_NOTU.md
+/Çalıştırma Ortamı/runs/
+/Çalıştırma Ortamı/scenarios/caches/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+
+# Yedekler ve editör/sistem dosyaları
+*.yedek*
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

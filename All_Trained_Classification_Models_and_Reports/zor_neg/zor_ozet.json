@@ -1,0 +1,116 @@
+{
+ "argumanlar": {
+  "anti": "drone detect",
+  "model": "All_Trained_Detectors_and_Reports/onnx/vis_onnx.onnx",
+  "out": "zor_neg",
+  "proje": ".",
+  "splits": [
+   "train",
+   "val",
+   "test"
+  ],
+  "conf": 0.05,
+  "provider": "auto",
+  "imgsz": 640,
+  "frames_per_seq": 300,
+  "per_seq_neg": 30,
+  "max_neg": [
+   3000,
+   500,
+   500
+  ],
+  "max_pos": 600,
+  "uzak": 2.5,
+  "iou_neg": 0.1,
+  "iou_pos": 0.5,
+  "min_px": 6,
+  "size": 96,
+  "gri": false,
+  "max_seq": 0,
+  "seed": 0
+ },
+ "dedektor": {
+  "model": "vis_onnx.onnx",
+  "requested_provider": "auto",
+  "provider": "cuda",
+  "fallback": false,
+  "fallback_reason": null,
+  "conf_floor": 0.05,
+  "iou": 0.7,
+  "imgsz": 640
+ },
+ "ozet": {
+  "train": {
+   "sekans": 160,
+   "kare": 47591,
+   "tespit": 47717,
+   "tp": 45819,
+   "belirsiz": 1282,
+   "fp": 554,
+   "belirsiz_yakin": 62,
+   "kaydedilen_yanlis_iz": 375,
+   "kaydedilen_gercek_tespit": 600,
+   "tespit_conf_dagilimi": {
+    "0.5+": 44131,
+    "0.1-0.25": 1132,
+    "0.25-0.5": 1182,
+    "0.05-0.1": 1272
+   },
+   "yanlis_iz_conf_dagilimi": {
+    "0.1-0.25": 154,
+    "0.05-0.1": 176,
+    "0.5+": 120,
+    "0.25-0.5": 104
+   },
+   "kare_basina_yanlis_iz": 0.012
+  },
+  "val": {
+   "sekans": 67,
+   "kare": 19712,
+   "tespit": 19893,
+   "tp": 19104,
+   "belirsiz": 490,
+   "belirsiz_yakin": 23,
+   "fp": 276,
+   "kaydedilen_yanlis_iz": 184,
+   "kaydedilen_gercek_tespit": 600,
+   "tespit_conf_dagilimi": {
+    "0.5+": 18346,
+    "0.1-0.25": 510,
+    "0.05-0.1": 580,
+    "0.25-0.5": 457
+   },
+   "yanlis_iz_conf_dagilimi": {
+    "0.25-0.5": 50,
+    "0.05-0.1": 95,
+    "0.1-0.25": 75,
+    "0.5+": 56
+   },
+   "kare_basina_yanlis_iz": 0.014
+  },
+  "test": {
+   "sekans": 91,
+   "kare": 27003,
+   "tespit": 24034,
+   "tp": 22708,
+   "belirsiz": 552,
+   "fp": 618,
+   "belirsiz_yakin": 156,
+   "kaydedilen_yanlis_iz": 500,
+   "kaydedilen_gercek_tespit": 600,
+   "tespit_conf_dagilimi": {
+    "0.5+": 21806,
+    "0.25-0.5": 847,
+    "0.05-0.1": 644,
+    "0.1-0.25": 737
+   },
+   "yanlis_iz_conf_dagilimi": {
+    "0.1-0.25": 231,
+    "0.05-0.1": 236,
+    "0.25-0.5": 115,
+    "0.5+": 36
+   },
+   "kare_basina_yanlis_iz": 0.023
+  }
+ }
+}

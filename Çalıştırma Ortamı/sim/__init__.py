@@ -1,0 +1,1 @@
+EVENT_SCHEMA_VERSION = "events-0.1"
