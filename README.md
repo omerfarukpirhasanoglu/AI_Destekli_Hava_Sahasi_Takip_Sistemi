@@ -366,13 +366,36 @@ Dürüst bir liste:
 
 ---
 
-## Teşekkür ve lisanslar
+## Lisans
 
-- **Veri:** [Anti-UAV](https://github.com/ucas-vg/Anti-UAV): 318 kızılötesi + görünür dron videosu çifti
-  (Jiang vd., *Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking*, [arXiv:2101.08466](https://arxiv.org/abs/2101.08466)).
-  Depoda yalnızca örnek senaryonun üç test sekansı bulunur; tam veri seti dahil değildir. Klipler veri setinin kendi lisansına tabidir.
-- **Modeller:** [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics) (tespit ve sınıflandırma), [Gemma 4](https://ai.google.dev/gemma) (Gemma kullanım koşullarına tabidir), [Ollama](https://ollama.com).
-- **Çalışma zamanı:** [ONNX Runtime](https://onnxruntime.ai), [FastAPI](https://fastapi.tiangolo.com), [OpenCV](https://opencv.org).
+Bu projenin kendi kaynak kodu, **GNU Affero Genel Kamu Lisansı v3.0 (AGPL-3.0-or-later)** ile sunulmuştur. Lisansın tam metni [`LICENSE`](LICENSE) dosyasındadır.
+
+Telif hakkı © 2026 Ömer Faruk Pirhasanoğlu
+
+AGPL-3.0'ın seçilmesinin nedeni, projenin dedektör ve sınıflandırıcı modellerinde Ultralytics YOLO kullanmasıdır. Ultralytics, YOLO kodunu ve bu kodla eğitilen modelleri varsayılan olarak AGPL-3.0 altında sunmaktadır. Projenin aynı lisansla açık kaynak olarak yayımlanması bu koşulla uyumludur.
+
+> **Kullanım amacı.** Sistem savunma amaçlı bir karar destek aracıdır: tespit eder, izler, öneride bulunur. Müdahale kararı her zaman insan operatöre aittir ve sistem hiçbir kural veya eylemi kendi başına etkinleştirmez. Bu açıklama projenin tasarım amacını belirtir, lisansa ek bir kısıtlama getirmez.
+
+### Üçüncü taraf bileşenler
+
+Bu repo aşağıdaki bileşenleri **kendi lisansları** altında kullanır. Bu bileşenler proje lisansının kapsamı dışındadır.
+
+| Bileşen | Kullanım | Lisans / şartlar |
+|---|---|---|
+| [Ultralytics YOLO26](https://www.ultralytics.com/license) | Dedektör ve sınıflandırıcı eğitimi | AGPL-3.0 |
+| [Gemma 4 E2B](https://ai.google.dev/gemma/terms) | Yerel dil modeli (GGUF, repoya dahil değil) | Google'ın Gemma 4 lisansı; kullanıcı kendisi indirir ve şartları kabul eder |
+| [Ollama](https://github.com/ollama/ollama) | Modeli yerelde çalıştırma | MIT |
+| [Anti-UAV](https://github.com/ZhaoJ9014/Anti-UAV) | Eğitim ve test verisi (kızılötesi ve görünür) | Veri setinin kendi kullanım şartları; kod deposu MIT |
+| [romsham/dronevsbird-foryolo](https://www.kaggle.com/datasets/romsham/dronevsbird-foryolo) | Sınıflandırıcı için dron ve kuş görüntüleri | Veri tabanı içeriği DbCL 1.0 (koşulu ODbL); görüntülerin kaynağı kendi şartlarını korur |
+| iNaturalist | Gerçek kuş örnekleri | Her gözlemin kendi lisansı (çoğunlukla Creative Commons) |
+| FastAPI, ONNX Runtime, OpenCV, NumPy ve diğer kütüphaneler | Çalışma zamanı | Kendi açık kaynak lisansları (`requirements` dosyasına bakın) |
+
+
+Veri setlerindeki görüntüler bu repoda yeniden dağıtılmaz. Örnek klipler yalnızca çalışmayı göstermek içindir ve ilgili veri setinin şartlarına tabidir.
+
+### Atıf
+
+Akademik çalışmalarda kullanılırsa lütfen bu depoya ve yukarıdaki veri setlerinin özgün makalelerine atıf yapın.
 
 <div align="center">
 <br>
