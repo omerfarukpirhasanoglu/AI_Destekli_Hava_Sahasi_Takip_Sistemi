@@ -1,6 +1,6 @@
 <div align="center">
 
-# AI Destekli Hava Sahası Takip Sistemi
+# AI Destekli Hava Sahası Takip Sistemi "Gözcü"
 
 **İnternet bağlantısı gerektirmeyen, tek bir tüketici GPU'sunda çalışan dron izleme, nesne tanıma ve karar destek sistemi.**
 
@@ -14,7 +14,7 @@ uydurmayan bir asistanla karar sürecini destekler. Son söz her zaman insandad�
 ![Çevrimdışı](https://img.shields.io/badge/internet-gerekmez-14222B?style=flat-square)
 ![GPU](https://img.shields.io/badge/GPU-GTX_1650_·_4_GB-5F6F76?style=flat-square&logo=nvidia&logoColor=white)
 
-<img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-08/4_genel_gorunum.png" alt="Airwatch ana ekranı: videoda seçili iz, iz kartı ve asistanla sohbet" width="100%">
+<img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-23/4_genel_gorunum.png" alt="Gözcü ana ekranı: videoda seçili iz, iz kartı ve asistanla sohbet" width="100%">
 
 </div>
 
@@ -80,7 +80,7 @@ Onaylı izler, asistanın bildiği tek kaynak olan **`events.db`**'ye yazılır.
 
 <table>
 <tr>
-<td width="62%"><img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-08/1_videoda_iz_secildi.png" alt="Videoda bir ize tıklanınca açılan iz kartı"></td>
+<td width="62%"><img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-23/1_videoda_iz_secildi.png" alt="Videoda bir ize tıklanınca açılan iz kartı"></td>
 <td>
 <b>Videoda ize tıkla, soru sor.</b><br><br>
 Bir kutuya tıklamak izi seçer: seçili iz parlar, diğerleri soluklaşır, köşede iz kartı açılır.
@@ -89,7 +89,7 @@ Bundan sonra "bu iz" diye sorulan her şey seçili izle ilgilidir.
 </td>
 </tr>
 <tr>
-<td><img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-08/3_tamamlandi_adimlar_acik.png" alt="Tamamlanmış cevap ve açılmış adım listesi" width="100%"></td>
+<td><img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-23/3_tamamlandi_adimlar_acik.png" alt="Tamamlanmış cevap ve açılmış adım listesi" width="100%"></td>
 <td>
 <b>Her beklemede ne yaptığını gösterir.</b><br><br>
 <img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-08/2_bekleme_etkinlik_satiri.png" alt="Canlı etkinlik satırı" width="100%"><br>
@@ -103,7 +103,7 @@ adımlar, ilk kelime süresi ve araç ayrıntıları.
 <details>
 <summary><b>Dashboard: sistemin canlı haritası</b> (açmak için tıkla)</summary>
 <br>
-<img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-08/5_dashboard.png" alt="Dashboard: sistem haritası, modeller, GPU, insan onayı, son sorular, asistan sayaçları" width="100%">
+<img src="Çalıştırma%20Ortamı/ekran_goruntuleri_2026-12-23/5_dashboard.png" alt="Dashboard: sistem haritası, modeller, GPU, insan onayı, son sorular, asistan sayaçları" width="100%">
 
 Üstteki sistem haritasında her düğüm canlı bir ölçüm taşır ve renk yalnızca bir şey ters gittiğinde değişir.
 Altında modeller, süreç bazında VRAM dağılımı, bekleyen kural önerileri (gerçek Onayla/Reddet), son sorular ve asistan sayaçları yer alır.

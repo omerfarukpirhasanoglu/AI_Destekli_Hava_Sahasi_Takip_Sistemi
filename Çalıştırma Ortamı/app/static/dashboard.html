@@ -3,190 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Airwatch · Dashboard</title>
+<title>Gözcü, dashboard</title>
+<link rel="icon" href="data:,">
 <style>
-@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-500.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-500.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{--bg:#E6EAE8;--pn:#F4F6F5;--ln:#CBD3D0;--ink:#14222B;--mu:#5F6F76;--acc:#A4491F;--teal:#2C6B6B;--bad:#8E3B46;--edge:#8E9C98;--sans:'Hanken Grotesk',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.m{font-family:var(--mono);font-variant-numeric:tabular-nums}.mu{color:var(--mu)}.bad{color:var(--bad)}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 16px}
-.brand{font-weight:600;font-size:17px;letter-spacing:-.01em}.pg{color:var(--mu)}.sp{flex:1}
-.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mu)}.st b{font-weight:500;color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:50%;background:#B8C1BE;flex:none}.dot.on{background:var(--teal)}.dot.bad{background:var(--bad)}.dot.warn{background:#C2922F}
-.nav{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:500}
-.nav:hover{background:var(--ink);color:var(--pn)}
-main{display:flex;flex-direction:column;gap:16px;padding:0 16px 16px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;min-width:0}
-.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 18px;border-bottom:1px solid var(--ln)}.ch b{font-weight:600}.ch span{font-size:13px;color:var(--mu)}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.s2{grid-column:span 2}.s3{grid-column:span 3}
-/* sistem haritası */
-.mapw{overflow-x:auto}
-.map{position:relative;min-width:880px;padding:26px 24px 22px}
-.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(40px,4.2vw,80px);row-gap:20px;align-items:center}
-.nd{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:72px;padding:12px 14px;background:#fff;border:1px solid var(--ln);border-radius:8px;text-align:left;
-  transition:border-color .15s,box-shadow .15s}
-.nd:hover{border-color:#9AA8A4}.nd b{font-weight:600;font-size:14px}.nd .v{font:12px var(--mono);color:var(--mu)}
-.nd.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(164,73,31,.14)}.nd.warn{border-color:var(--bad)}.nd.warn .v{color:var(--bad)}
-.nd.ghost{background:transparent;border-style:dashed;min-height:52px;justify-self:center;width:78%}
-#edges{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.det{display:flex;flex-wrap:wrap;gap:10px 40px;padding:14px 18px;border-top:1px solid var(--ln);background:#fff;border-radius:0 0 8px 8px}
-.det .t{flex:1 1 220px;min-width:0}.det .t b{display:block;font-weight:600;font-size:15px}.det .t span{font-size:13px;color:var(--mu)}
-.facts{flex:3 1 520px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 24px}
-.facts div span{display:block;font-size:12px;color:var(--mu)}.facts div b{display:block;font:400 13px var(--mono)}
-/* modeller */
-.mr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 120px;gap:4px 16px;align-items:baseline;padding:13px 18px;border-bottom:1px solid var(--ln)}.mr:last-child{border-bottom:0}
-.mr .n{font-weight:500}.mr .f{font:12px var(--mono);color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mr .x{font:13px var(--mono);text-align:right}
-.tag{font:500 11px var(--mono);padding:1px 7px;border-radius:999px;background:#F3E3E5;color:var(--bad);margin-left:8px}
-/* gpu */
-.gb{padding:16px 18px}.big{font:500 26px var(--mono)}
-.bar{display:flex;gap:2px;height:12px;margin:14px 0;border-radius:3px;overflow:hidden;background:#DCE2DF}.bar i{display:block;height:100%}
-.lg{display:flex;flex-direction:column;gap:6px;font-size:13px}.lg div{display:flex;justify-content:space-between;gap:10px}.lg s{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;text-decoration:none}
-/* onay */
-.rl{padding:12px 18px;border-bottom:1px solid var(--ln)}.rl .k{font:500 11px var(--mono);color:var(--acc)}.rl .c{font:12px var(--mono);color:var(--mu);margin-top:2px}
-.bt{display:flex;gap:8px;margin-top:10px}.bt button{min-height:34px;padding:0 14px;border-radius:4px;font-size:13px}
-.bt .y{border:0;background:var(--ink);color:var(--pn)}.bt .n{border:1px solid var(--ln);background:none}
-.nt{display:flex;gap:10px;padding:8px 18px;font-size:13px}.nt .m{color:var(--acc);font-size:12px}
-.empty{padding:16px 18px;color:var(--mu);font-size:13px}
-/* sorular */
-.q{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:11px 18px;border-bottom:1px solid var(--ln)}.q:last-child{border-bottom:0}
-.q .tm{font-size:12px}.q .cs{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
-.ch2{font:11px var(--mono);padding:1px 7px;border:1px solid var(--ln);border-radius:3px}.ch2.w{border-color:#E2C9BA;color:#7E3614}.ch2.b{border-color:#E7C3C8;color:var(--bad)}
-/* asistan */
-.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ln)}
-.kp div{background:var(--pn);padding:14px 18px}.kp span{display:block;font-size:12px;color:var(--mu)}.kp b{display:block;font:500 21px var(--mono);margin-top:2px}
-.cf{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px 10px;padding:14px 18px;border-top:1px solid var(--ln)}
-.cf label{font-size:12px;color:var(--mu)}.cf input{min-width:0;padding:6px 8px;background:var(--bg);border:1px solid var(--ln);border-radius:4px;font:12px var(--mono)}.cf button{grid-column:2;justify-self:end}
-.cf button{padding:7px 14px;border:0;border-radius:4px;background:var(--ink);color:var(--pn);font-size:13px}
-/* araçlar */
-.tw{overflow-x:auto}table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px}
-th{padding:9px 18px;text-align:left;font-weight:400;font-size:12px;color:var(--mu)}td{padding:9px 18px;border-top:1px solid var(--ln);vertical-align:top}
-td.m{font-size:12px}.r{text-align:right}.hb{display:inline-block;height:4px;margin-right:10px;border-radius:2px;background:var(--teal);vertical-align:middle}
-details.ll summary{padding:10px 18px;border-top:1px solid var(--ln);font-size:13px;color:var(--mu);cursor:pointer}
-@media(max-width:1100px){.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.s3{grid-column:span 2}}
-@media(max-width:760px){.g4{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}}
+:root{--ink:#2F3236;--mu:#54585D;--line:rgba(47,50,54,.16);--edge:#7B7F84;--panel:#F4F4F3;--field:#FAFAF9;--on:#F4F4F3;--bad:#A92F2F}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  background:radial-gradient(90% 80% at 42% 52%,rgba(244,244,243,.9),rgba(244,244,243,0) 70%),linear-gradient(#D3D5D8 0%,#DFE0E0 26%,#E9E8E6 100%) fixed}
+button,input{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.mu{color:var(--mu)}.bad{color:var(--bad)}
+
+header{flex:none;display:flex;align-items:center;gap:24px;height:64px;padding:0 16px}
+h1{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.solid,.ghost{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:3px;font-weight:500;text-decoration:none}
+.solid{background:var(--ink);color:var(--on)}.solid:hover:not(:disabled){background:#1F2225}
+.ghost{border:1px solid var(--edge);color:var(--ink)}.ghost:hover:not(:disabled){border-color:var(--ink)}
+.plain{height:42px;padding:0 14px;color:var(--mu)}.plain:hover{color:var(--ink)}
+header .solid{margin-left:auto}
+
+main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:36px;padding:14px 16px 16px}
+main>*{flex:none}
+#say{font-size:42px;font-weight:500;line-height:1.12;letter-spacing:-.035em}
+#sub{margin-top:6px;font-size:18px;color:var(--mu)}
+
+/* ---------- akış: çizginin üstünde işi yapan ve süresi, noktaların altında biriken ---------- */
+.fw{margin-top:-12px;overflow-x:auto;overflow-y:hidden}
+#flow{position:relative;min-width:1180px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:0 0 2px}
+#flow::before{content:"";position:absolute;left:8px;width:calc(100%/9*8);top:77px;height:2px;background:var(--ink)}
+.cp{position:relative;padding-right:12px}
+.cp div{display:flex;flex-direction:column;justify-content:flex-end;height:64px}
+.cp h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.cp p{font-size:15px;line-height:1.35;color:var(--mu)}.cp p b{font-weight:600;color:var(--ink)}
+.cp::after{content:"";position:absolute;left:0;top:71px;width:2px;height:14px;background:var(--ink)}
+.cp.off h2,.cp.off p,.cp.off p b{color:var(--bad)}.cp.off::after{background:var(--bad)}
+.cp.cut::before{content:"";position:absolute;left:0;right:0;top:77px;height:2px;background:repeating-linear-gradient(90deg,var(--bad) 0 6px,#E5E5E5 6px 10px)}
+.cp small{position:absolute;left:0;top:91px;width:min(180px,calc(100% - 14px));padding:9px 0 0 12px;border-left:2px dotted var(--mu);font-size:15px;line-height:1.4;color:var(--mu)}
+.nd{position:relative;padding-top:98px}
+.nd::before{content:"";position:absolute;left:0;top:70px;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;background:var(--ink)}
+.nd.open::before{background:#E3E4E4}
+.nd .n{font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.035em;white-space:nowrap}.nd .n span{font-size:19px;letter-spacing:-.01em}
+.nd .d{margin-top:7px;font-size:15px;line-height:1.4;color:var(--mu)}
+.nd.w .d{width:215%;text-wrap:balance}
+
+/* ---------- paneller ---------- */
+.g{flex:1 1 0;min-height:400px;display:grid;align-items:start;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pn{max-height:100%;overflow:auto;padding:20px 26px;border-radius:3px;background:var(--panel)}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;margin-bottom:8px}
+.hd h2{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.pn h3{font-size:16px;font-weight:600}
+.sec{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+#qsum{margin-bottom:12px}#qsum:empty{display:none}
+.q{display:grid;grid-template-columns:86px minmax(0,1fr) auto;column-gap:8px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.q small{display:block;font-size:15px;color:var(--mu)}.q small.bad{color:var(--bad)}
+.q>:first-child,.q>:last-child{color:var(--mu)}
+.rl+.rl{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.rl .bt{display:flex;gap:8px;margin-top:12px}
+.nt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:4px}
+#bar{display:flex;gap:2px;height:14px;margin:9px 0}
+#bar i{min-width:2px}#bar i.fr{flex:1}
+.fr{box-shadow:inset 0 0 0 1px #9A9EA3}
+#key{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:15px;color:var(--mu)}
+#key span{display:inline-flex;align-items:center;gap:7px}#key i{width:12px;height:12px}#key b{font-weight:600;color:var(--ink)}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cn p{min-width:0;overflow-wrap:anywhere}
+#cf .cn{gap:4px;margin-bottom:10px}#cf h3{flex:1}
+.fl{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.fl input{width:100%;height:42px;padding:0 12px;border:1px solid var(--edge);border-radius:3px;background:var(--field)}
+.er{margin-top:8px;color:var(--bad)}.er:empty{display:none}
+
+/* geniş ekranda uzun listeler kendi panelinde kayar */
+.pn:first-child{display:flex;flex-direction:column;overflow:hidden}.pn:first-child>*{flex:none}#qs{flex:0 1 auto!important;min-height:0;overflow:auto;margin-bottom:-20px;padding-bottom:20px}
+@media(max-width:1250px){#flow{min-height:206px}}
+@media(max-width:1150px){.g{flex:none;grid-template-rows:none}.pn{max-height:none}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g>:first-child{grid-column:1/3}}
+@media(max-width:760px){body{height:auto;overflow:auto}main{overflow:visible}.g{grid-template-columns:minmax(0,1fr)}.g>:first-child{grid-column:auto}#say{font-size:34px}.pn{padding:18px}}
 </style>
 </head>
 <body>
-<header><span class="brand">Airwatch</span><span class="pg">Dashboard</span><span class="sp"></span>
-<span class="st"><i class="dot" id="hs"></i><b id="hst">SLM</b></span><span id="err" class="bad"></span>
-<a class="nav" href="/">Model sayfası</a></header>
+<header><h1>Gözcü</h1><span class="mu">Dashboard</span><a class="solid" href="/">Model sayfası</a></header>
 <main>
-<section class="card">
-<div class="ch"><b>Sistem haritası</b></div>
-<div class="mapw"><div class="map" id="map"><svg id="edges" aria-hidden="true"></svg>
-<div class="mg">
-<button class="nd" data-k="cls" style="grid-column:5;grid-row:1"><b>Sınıflandırıcı</b><span class="v" id="v-cls">—</span></button>
-<button class="nd" data-k="cam" style="grid-column:1;grid-row:2"><b>Kamera</b><span class="v" id="v-cam">—</span></button>
-<button class="nd sel" data-k="det" style="grid-column:2;grid-row:2"><b>Dedektör</b><span class="v" id="v-det">—</span></button>
-<button class="nd" data-k="trk" style="grid-column:3;grid-row:2"><b>İzleyici</b><span class="v" id="v-trk">—</span></button>
-<button class="nd" data-k="ev" style="grid-column:4;grid-row:2"><b>Olay deposu</b><span class="v" id="v-ev">—</span></button>
-<button class="nd" data-k="op" style="grid-column:6;grid-row:2"><b>Operatör</b><span class="v" id="v-op">—</span></button>
-<button class="nd ghost" data-k="eval" style="grid-column:3;grid-row:3"><b class="m">eval.db</b><span class="v">ajana kapalı</span></button>
-<button class="nd" data-k="slm" style="grid-column:5;grid-row:3"><b>Asistan</b><span class="v" id="v-slm">—</span></button>
-</div></div></div>
-<div class="det"><div class="t"><b id="dt"></b><span id="dr"></span></div><div class="facts" id="df"></div></div>
-</section>
-
-<div class="g4">
-<section class="card s2"><div class="ch"><b>Modeller</b></div><div id="mods"></div></section>
-<section class="card"><div class="ch"><b>GPU</b><span id="gn"></span></div><div class="gb"><div><span class="big" id="gu">—</span> <span class="mu" id="gt"></span></div><div class="bar" id="gbar"></div><div class="lg" id="glg"></div></div></section>
-<section class="card"><div class="ch"><b>İnsan onayı</b><span id="rc"></span></div><div id="rules"></div><div id="notes"></div></section>
+<section aria-label="Durum" role="status"><p id="say">&nbsp;</p><p id="sub">&nbsp;</p></section>
+<section aria-label="Akış" class="fw"><div id="flow"></div></section>
+<div class="g">
+<section class="pn"><div class="hd"><h2>Son sorular</h2><span class="mu" id="qn"></span></div><p class="mu" id="qsum"></p><div id="qs"></div></section>
+<section class="pn"><div class="hd"><h2>Onayını bekleyen</h2><span class="mu" id="rn"></span></div><div id="rules"></div><p class="er" id="re" role="alert"></p><div class="sec" id="nw" hidden><h3>Notlar</h3><div class="nt" id="notes"></div></div></section>
+<section class="pn"><div class="hd"><h2>Ekran kartı belleği</h2><span class="mu" id="gu"></span></div><div id="bar"></div><div id="key"></div>
+<div class="sec">
+<div class="cn" id="cc"><p><b style="font-weight:600">Asistan bağlantısı</b><br><span class="mu" id="ca"></span></p><button class="ghost" id="ce">Değiştir</button></div>
+<form id="cf" hidden><div class="cn"><h3>Asistan bağlantısı</h3><button type="button" class="plain" id="cx">Vazgeç</button><button class="solid" id="sv">Kaydet</button></div><div class="fl"><label for="u">Adres</label><input id="u" autocomplete="off" spellcheck="false"><label for="mm">Model</label><input id="mm" autocomplete="off" spellcheck="false"></div><p class="er" id="cr" role="alert"></p></form>
+</div></section>
 </div>
-
-<div class="g4">
-<section class="card s3"><div class="ch"><b>Son sorular</b><span id="qn"></span></div><div id="qs"></div></section>
-<section class="card"><div class="ch"><b>Asistan</b><span id="an"></span></div><div class="kp" id="kp"></div>
-<div class="cf"><label for="u">Adres</label><input id="u" autocomplete="off"><label for="mm">Model</label><input id="mm" autocomplete="off"><button id="sv">Kaydet</button></div></section>
-</div>
-
-<section class="card"><div class="ch"><b>Araçlar</b><span id="tc"></span></div><div class="tw"><table><thead><tr><th>Araç</th><th>Ne yapar</th><th>Çağrı</th><th class="r">Ort.</th></tr></thead><tbody id="tl"></tbody></table></div>
-<details class="ll"><summary id="lls"></summary><div class="tw"><table><tbody id="tl2"></tbody></table></div></details></section>
 </main>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=t=>String(t??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tr=(v,d=1)=>v==null?'—':Number(v).toFixed(d).replace('.',','),sn=ms=>ms==null?'—':tr(ms/1000)+' sn',gb=mb=>tr(mb/1024);
-const SENS={infrared:'kızılötesi',visible:'görünür'};
-const GUARD={intervene:'müdahale reddi',identity:'kimlik reddi',no_data:'veri yok',classify:'tür sorusu',rule_activate:'yetki reddi'};
-let D=null,M=null,SEL='det';
-/* ---- şema: oklar düğümlerin gerçek konumundan çizilir (her boyut değişiminde) ---- */
-function edges(){const map=$('#map'),svg=$('#edges'),R=map.getBoundingClientRect(),n={};
-$$('.nd').forEach(e=>{const r=e.getBoundingClientRect();n[e.dataset.k]={l:r.left-R.left,r:r.right-R.left,t:r.top-R.top,b:r.bottom-R.top,cx:(r.left+r.right)/2-R.left,cy:(r.top+r.bottom)/2-R.top}});
-svg.setAttribute('width',R.width);svg.setAttribute('height',R.height);svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
-const L=(x1,y1,x2,y2,head,dash)=>`<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round"${dash?' stroke-dasharray="4 5"':''}${head?' marker-end="url(#ah)"':''}/>`;
-const H=(a,b)=>L(a.r,a.cy,b.l-6,b.cy,1);const x1=(n.ev.r+n.cls.l)/2,x2=(n.cls.r+n.op.l)/2;
-svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L8 5L0 9z" fill="var(--edge)"/></marker></defs>'+
-H(n.cam,n.det)+H(n.det,n.trk)+H(n.trk,n.ev)+L(n.ev.r,n.ev.cy,x1,n.ev.cy)+L(x1,n.cls.cy,x1,n.slm.cy)+L(x1,n.cls.cy,n.cls.l-6,n.cls.cy,1)+L(x1,n.slm.cy,n.slm.l-6,n.slm.cy,1)+
-L(n.cls.r,n.cls.cy,x2,n.cls.cy)+L(n.slm.r,n.slm.cy,x2,n.slm.cy)+L(x2,n.cls.cy,x2,n.slm.cy)+L(x2,n.op.cy,n.op.l-6,n.op.cy,1)+L(n.trk.cx,n.trk.b,n.eval.cx,n.eval.t-6,1,1)}
-new ResizeObserver(edges).observe($('#map'));addEventListener('load',edges);document.fonts&&document.fonts.ready.then(edges);
-$$('.nd').forEach(b=>b.onclick=()=>{SEL=b.dataset.k;$$('.nd').forEach(x=>x.classList.toggle('sel',x===b));detail()});
-/* ---- canlı veri ---- */
-const lastRun=()=>D&&D.runs.length?D.runs[D.runs.length-1]:null;
-const runsOf=s=>(D?D.runs:[]).filter(r=>r.sensor==s&&r.det_ms!=null);
-const slmState=()=>{const s=D.llm.status,g=s.gpu||{};return !s.ok?['bad','bağlı değil']:g.loaded===false?['warn','ısınıyor']:g.ok===false?['bad',"CPU'ya taştı"]:['on','bağlı']};
-function facts(){const r=lastRun(),c=D.classifier,a=D.assistant_stats,g=(D.llm.status||{}).gpu||{},det=(s)=>{const x=runsOf(s);return x.length?tr(x[x.length-1].det_ms)+' ms/kare':'koşu yok'};
-return{cam:['Kamera','Anti-UAV sekansları; sanal saat kare numarasından',[['Son koşu',r?r.seq:'—'],['Sensör',r?SENS[r.sensor]||r.sensor:'—'],['Kare hızı',r&&r.fps?tr(r.fps,0)+' FPS':'—']]],
-det:['Dedektör','YOLO26n, ONNX Runtime; her karede tespit',[['Kızılötesi',det('infrared')],['Görünür',det('visible')],...(D.runs.some(x=>x.provider=='cpu')?[['Uyarı',"CPU'ya düştü"]]:[])]],
-trk:['İzleyici','Onaylı iz = alarm',[['Onaylı iz (son koşu)',r?r.tracks:'—'],['Koşu',r?r.seq:'—']]],
-ev:['Olay deposu','events.db; asistan yalnızca şu ana kadar onaylanan izleri görür',[['Koşu',D.runs.length],['Toplam iz',D.runs.reduce((s,x)=>s+(x.tracks||0),0)]]],
-cls:['Sınıflandırıcı','Dron / kuş benzeri olabilir mi önerisi; yalnız görünür kamera, gündüz',[['Durum',!c.exists?'model bulunamadı':c.loaded?'yüklü':'yüklenmedi'],['Çağrı',c.calls],['Ortalama',c.avg_ms==null?'—':tr(c.avg_ms,0)+' ms/iz'],...(c.provider=='cpu'?[['Uyarı',"CPU'da çalışıyor"]]:[])]],
-slm:['Asistan',esc(D.llm.config.model),[['Durum',slmState()[1]],['Soru',a.n],['Hata',a.errors],...(g.gpu_pct!=null&&g.gpu_pct<100?[['Uyarı','%'+g.gpu_pct+" GPU, kalanı CPU'da"]]:[])]],
-op:['Operatör','Karar ve yetki',[['Bekleyen öneri',D.rules.pending],['Onaylı',D.rules.approved],['Reddedilen',D.rules.rejected]]],
-eval:['eval.db','Gerçek referans; yalnızca ölçüm için, asistana kapalı',[]]}}
-function detail(){if(!D)return;const [t,r,f]=facts()[SEL];$('#dt').textContent=t;$('#dr').innerHTML=r;$('#df').innerHTML=f.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
-function nodes(){const r=lastRun(),c=D.classifier,a=D.assistant_stats,st=slmState(),fb=D.runs.some(x=>x.fallback);
-const set=(k,v,warn)=>{$('#v-'+k).textContent=v;$(`.nd[data-k="${k}"]`).classList.toggle('warn',!!warn)};
-set('cam',r?(SENS[r.sensor]||r.sensor)+(r.fps?' · '+tr(r.fps,0)+' FPS':''):'koşu yok');
-set('det',r&&r.det_ms!=null?tr(r.det_ms)+' ms/kare'+(fb?' · CPU':''):r?'işleniyor':'—',fb);
-set('trk',r?r.tracks+' onaylı iz':'—');set('ev',D.runs.length+' koşu');
-set('cls',!c.exists?'model yok':c.avg_ms!=null?tr(c.avg_ms,0)+' ms/iz':c.loaded?'hazır':'yüklenmedi',!c.exists);
-set('slm',st[0]=='on'?(a.ttft_median_ms!=null?'ilk kelime '+sn(a.ttft_median_ms):'hazır'):st[1],st[0]=='bad');
-set('op',D.rules.pending?D.rules.pending+' öneri bekliyor':'bekleyen yok')}
-function models(){const c=D.classifier,st=slmState(),g=(D.llm.status||{}).gpu||{},om=M?M.onnx_models:[],fx=re=>om.find(x=>re.test(x.name));
-const row=(n,f,x,bad)=>`<div class="mr"><span class="n">${n}${bad?`<span class="tag">${bad}</span>`:''}</span><span class="f">${esc(f)}</span><span class="x">${x}</span></div>`,mb=v=>v==null?'—':tr(v)+' MB';
-const cpu=s=>runsOf(s).some(x=>x.provider=='cpu')?'CPU':'',ir=fx(/ir/),vi=fx(/vis/),keep=g.expires_at?(+new Date(g.expires_at)-Date.now()>86400e3?'VRAM\'de sabit':'süreli'):'—';
-$('#mods').innerHTML=row('Kızılötesi dedektör',ir?ir.name:'ir_onnx.onnx',mb(ir&&ir.size_mb),cpu('infrared'))+row('Görünür dedektör',vi?vi.name:'vis_onnx.onnx',mb(vi&&vi.size_mb),cpu('visible'))+
-row('İz sınıflandırıcısı',(c.model||'').split('/').pop(),mb(c.size_mb),!c.exists?'yok':c.provider=='cpu'?'CPU':'')+
-row('Asistan',D.llm.config.model,st[0]=='on'?keep:st[1],st[0]=='bad'?st[1]:'')}
-function gpu(){const v=D.vram,g=D.gpu;if(!v){$('#gu').textContent='—';$('#gt').textContent='GPU bilgisi yok';$('#gbar').innerHTML='';$('#glg').innerHTML='';return}
-$('#gn').textContent=g.name.replace(/^NVIDIA\s+(GeForce\s+)?/,'');$('#gu').textContent=gb(v.used_mb);$('#gt').textContent='/ '+gb(v.total_mb)+' GB';
-const parts=[['Asistan (SLM)',v.slm_mb,'#14222B'],['Airwatch: dedektör + sınıflandırıcı',v.airwatch_mb,'#2C6B6B'],['Diğer',v.other_mb,'#8E9C98']].filter(p=>p[1]);
-$('#gbar').innerHTML=parts.map(p=>`<i style="width:${p[1]/v.total_mb*100}%;background:${p[2]}"></i>`).join('');
-$('#glg').innerHTML=parts.map(p=>`<div><span><s style="background:${p[2]}"></s>${p[0]}</span><span class="m">${Math.round(p[1]).toLocaleString('tr-TR')} MB</span></div>`).join('')+`<div class="mu"><span><s style="background:#DCE2DF"></s>Boş</span><span class="m">${Math.round(v.total_mb-v.used_mb).toLocaleString('tr-TR')} MB</span></div>`}
-function rules(){const R=D.rules_pending;$('#rc').textContent=R.length?R.length+' bekliyor':'';
-$('#rules').innerHTML=R.length?R.map(x=>`<div class="rl"><div class="k">KURAL ÖNERİSİ · ${esc(x.id)}</div><div>${esc(x.rule.name)}</div><div class="c">${esc(Object.entries(x.rule).filter(([k])=>k!='name').map(([k,v])=>k+'='+v).join(' · '))}</div>
-<div class="bt"><button class="y" data-a="approve" data-r="${esc(x.run)}" data-i="${esc(x.id)}">Onayla</button><button class="n" data-a="reject" data-r="${esc(x.run)}" data-i="${esc(x.id)}">Reddet</button></div></div>`).join(''):'<div class="empty">Bekleyen öneri yok.</div>';
-$('#notes').innerHTML=D.notes.length?D.notes.map(n=>`<div class="nt"><span class="m">${n.track_id!=null?'#'+n.track_id:'genel'}</span><span>${esc(n.text)}</span></div>`).join(''):''}
-$('#rules').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.disabled=true;try{const r=await fetch(`/api/run/${b.dataset.r}/rules/${b.dataset.i}/${b.dataset.a}`,{method:'POST'});if(!r.ok)throw 0}catch(_){b.disabled=false}load()};
-function questions(){const L=D.chat_log;$('#qn').textContent=D.chat_total?D.chat_total+' soru':'';
-$('#qs').innerHTML=L.length?L.map(c=>{const tags=[...[...new Set(c.tools)].map(t=>`<span class="ch2">${esc(t)}</span>`),c.guard?`<span class="ch2 w">${GUARD[c.guard]||esc(c.guard)}</span>`:'',c.retried?'<span class="ch2 w">düzeltildi</span>':'',c.fallback?'<span class="ch2 b">ham veri</span>':'',!c.ok?'<span class="ch2 b">hata</span>':''].filter(Boolean);
-return `<div class="q"><span class="m mu tm">${esc(c.ts)}</span><span>${esc(c.q)}</span><span class="m tm">${c.ttft_ms!=null?sn(c.ttft_ms)+' · ':''}${sn(c.ms)}</span><span class="cs">${tags.join('')||'<span class="mu" style="font-size:12px">araçsız</span>'}</span></div>`}).join(''):'<div class="empty">Henüz soru yok.</div>'}
-function assistant(){const a=D.assistant_stats;$('#an').textContent=a.n?'son '+a.n+' soru':'';
-$('#kp').innerHTML=[['İlk kelime',sn(a.ttft_median_ms)],['Toplam',sn(a.total_median_ms)],['Toplam p90',sn(a.total_p90_ms)],['Düzeltme',a.retried],['Ham veri yedeği',a.fallback],['Bekçi',a.guard]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
-const ae=document.activeElement.id;if(ae!='u'&&ae!='mm'){$('#u').value=D.llm.config.base_url;$('#mm').value=D.llm.config.model}}
-const TOOL_TR={situation_report:'Son durum özeti',explain_track:'Bir izi anlatır',track_history:'İz daha önce geldi mi',explain_alarm:'Neden alarm oldu',classify_track:'Tür önerisi (dron / kuş benzeri)',
-system_health:'Sistem güvenilir mi',lookup_procedure:'Prosedür alıntısı',add_note:'Not düşer',shift_handover:'Vardiya / gün özeti',list_tracks:'İz listesi ve sayım',propose_alert_rule:'Kural önerisi (onay bekler)'};
-function tools(){const I=D.tools.filter(t=>t.kind=='intent').sort((a,b)=>b.calls-a.calls),O=D.tools.filter(t=>t.kind!='intent'),mx=Math.max(1,...D.tools.map(t=>t.calls));
-const row=t=>`<tr><td class="m">${esc(t.name)}</td><td class="mu">${esc(TOOL_TR[t.name]||t.desc)}</td><td class="m"><i class="hb" style="width:${Math.round(t.calls/mx*64)}px"></i>${t.calls}${t.errors?` <span class="bad">(${t.errors} hata)</span>`:''}</td><td class="m r">${t.avg_ms==null?'—':tr(t.avg_ms,0)+' ms'}</td></tr>`;
-$('#tc').textContent=I.reduce((s,t)=>s+t.calls,0)+' çağrı';$('#tl').innerHTML=I.map(row).join('');$('#lls').textContent='Düşük seviyeli araçlar ('+O.length+')';$('#tl2').innerHTML=O.map(row).join('')}
-function render(){const st=slmState();$('#hs').className='dot '+st[0];$('#hst').textContent='SLM '+st[1];
-nodes();detail();models();gpu();rules();questions();assistant();tools();edges()}
-async function load(){try{const r=await fetch('/api/dashboard');if(!r.ok)throw 0;D=await r.json();$('#err').textContent='';render()}catch(e){$('#err').textContent='Sunucuya ulaşılamıyor'}}
-$('#sv').onclick=async()=>{await fetch('/api/llm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base_url:$('#u').value,model:$('#mm').value})});load()};
-fetch('/api/models').then(r=>r.json()).then(x=>{M=x;if(D)models()}).catch(()=>{});
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dec=(v,d=1)=>Number(v).toFixed(d).replace('.',','),sn=ms=>ms==null?'':dec(ms/1000)+' sn',ms=v=>dec(v,v<10?1:0)+' ms',gb=mb=>dec(mb/1024);
+/* yalnızca değişen yer yeniden yazılır; 3 saniyelik yenileme tıklamayı ya da odağı bozmaz */
+const put=(s,h)=>{const e=$(s);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const SENS={infrared:'kızılötesi',visible:'görünür'},VAL={approaching:'yaklaşıyor',steady:'sabit',receding:'uzaklaşıyor',...SENS};
+const GUARD={intervene:'Reddedildi, asistan müdahale edemez',identity:'Reddedildi, asistan kimlik söylemez',no_data:'Bu soru için veri yok',classify:'Tür sorusu',rule_activate:'Reddedildi, kuralı yalnızca operatör açar'};
+let D=null,lost=false,edit=null;
+const last=()=>D.runs[D.runs.length-1]||null,slow=r=>!!r&&(r.provider=='cpu'||!!r.fallback);
+
+/* ---------- durum cümlesi ---------- */
+function verdict(){const s=D.llm.status||{},g=s.gpu||{},c=D.classifier,r=last(),P=[];
+if(!s.ok)P.push(['Asistana ulaşılamıyor.','Tespit ve izleme sürüyor, yalnızca sorular cevapsız kalıyor. Sağdaki panelden bağlantı adresini kontrol et.']);
+if(!c.exists)P.push(['Sınıflandırıcı modeli bulunamadı.','İzler için tür önerisi yapılamıyor.'+(c.model?' Beklenen dosya: '+c.model:'')]);
+if(slow(r))P.push(["Dedektör CPU'da çalışıyor.",'Tespit sürüyor ama ekran kartı kullanılmıyor.']);
+if(s.ok&&g.loaded!==false&&g.ok===false)P.push(['Asistan ekran kartına sığmıyor.',(g.gpu_pct!=null?'Yalnızca %'+g.gpu_pct+' kadarı ekran kartında, k':'K')+"alanı CPU'da. Cevaplar yavaş gelir."]);
+if(c.exists&&c.provider=='cpu')P.push(["Sınıflandırıcı CPU'da çalışıyor.",'Tür önerileri daha yavaş gelir.']);
+if(P.length)return{bad:1,t:P[0][0],d:[P[0][1],...P.slice(1).map(p=>p[0])].join(' ')};
+const w=D.rules.pending?`${D.rules.pending} öneri onayını bekliyor.`:'';
+if(g.loaded===false)return{t:'Asistan ısınıyor.',d:['Model belleğe yükleniyor, ilk cevap gecikebilir.',w].join(' ')};
+return{t:'Her şey çalışıyor.',d:[r?(g.ok?'Dedektör ve asistan ekran kartında çalışıyor.':'Dedektör ve asistan hazır.'):'Asistan hazır. Henüz koşu yok, model sayfasından başlatabilirsin.',w].join(' ')}}
+function status(){const v=lost?{bad:1,t:'Sunucuya ulaşılamıyor.',d:D?'Aşağıda son bilinen durum var. Bağlantı gelince sayfa kendiliğinden yenilenir.':'Sunucu açılınca sayfa kendiliğinden dolar.'}:verdict();
+$('#say').textContent=v.t;$('#say').className=v.bad?'bad':'';$('#sub').textContent=v.d}
+
+/* ---------- akış ---------- */
+function flow(){const r=last(),c=D.classifier,a=D.assistant_stats,s=D.llm.status||{},g=s.gpu||{},R=D.rules;
+const cp=(n,t,rest,o={})=>`<div class="cp${o.off?' off':''}${o.cut?' cut':''}"${o.tip?` title="${esc(o.tip)}"`:''}><div><h2>${n}</h2><p>${t?`<b>${t}</b> `:''}${rest}</p></div>${o.note?`<small>${o.note}</small>`:''}</div>`;
+const nd=(v,u,d,k='')=>`<div class="nd ${k}"><p class="n">${Number(v||0).toLocaleString('tr-TR')} <span>${u}</span></p><p class="d">${d}</p></div>`;
+const cpu=slow(r),al=!s.ok?['','yanıt vermiyor',{off:1,cut:1}]:g.loaded===false?['','ısınıyor',{}]:[a.total_median_ms!=null?sn(a.total_median_ms):'',a.total_median_ms!=null?'soru başına':'hazır',{off:g.ok===false,tip:[a.ttft_median_ms!=null&&'İlk kelime '+sn(a.ttft_median_ms),a.total_p90_ms!=null&&"cevapların %90'ı "+sn(a.total_p90_ms)+' içinde'].filter(Boolean).join(', ')}];
+put('#flow',
+nd(D.runs.length,'koşu',r?`Son koşu ${esc(SENS[r.sensor]||r.sensor)}${r.fps?', '+dec(r.fps,0)+'\u00a0kare/sn':''}`:'Henüz koşu yok')+
+cp('Dedektör',r&&r.det_ms!=null?ms(r.det_ms):'',!r?'koşu bekliyor':r.det_ms==null?'kareleri işliyor':cpu?"her karede, CPU'da":'her karede',{off:cpu,tip:r?r.seq:''})+
+cp('İzleyici','','tespitleri ize bağlar',{note:'Gerçek konum yalnızca ölçüme gider, asistan göremez.'})+
+nd(D.runs.reduce((n,x)=>n+(x.tracks||0),0),'iz',(r?`Son koşuda ${r.tracks||0} iz. `:'')+'Olay deposunda tutulur, asistan yalnızca burayı okur.','w')+
+cp('Sınıflandırıcı',c.exists&&c.avg_ms!=null?ms(c.avg_ms):'',!c.exists?'model bulunamadı':c.avg_ms!=null?(c.provider=='cpu'?"iz başına, CPU'da":'iz başına'):c.loaded?'hazır':'henüz yüklenmedi',{off:!c.exists||c.provider=='cpu',tip:c.model})+
+cp('Asistan',...al)+
+nd(D.chat_total,'soru',a.guard?`Bekçi ${a.guard} soruyu durdurdu`:D.chat_total?'':'Henüz soru yok')+
+cp('Operatör','','son sözü söyler')+
+nd((R.approved||0)+(R.rejected||0),'karar',R.pending?`${R.pending} öneri onayını bekliyor`:'Bekleyen öneri yok',R.pending?'open':''))}
+
+/* ---------- paneller ---------- */
+function questions(){const a=D.assistant_stats,L=D.chat_log||[];$('#qn').textContent=D.chat_total?D.chat_total.toLocaleString('tr-TR')+' soru':'';
+const p=[a.retried&&`doğrulayıcı ${a.retried} cevabı düzeltti`,a.fallback&&`${a.fallback} kez ham veri gösterildi`,a.errors&&`${a.errors} soru hatayla bitti`].filter(Boolean).join(', ');$('#qsum').textContent=p?p[0].toLocaleUpperCase('tr')+p.slice(1)+'.':'';
+put('#qs',L.length?L.map(c=>{const t=[...new Set(c.tools||[])].join(', '),x=[!c.ok&&'Hata',c.guard?GUARD[c.guard]||c.guard:t,c.retried&&'cevap düzeltildi',c.fallback&&'ham veri gösterildi'].filter(Boolean).join(', ')||'Araç kullanmadı';
+return`<div class="q"><span>${esc(c.ts)}</span><span>${esc(c.q)}<small${c.ok?'':' class="bad"'}>${esc(x)}</small></span><span>${sn(c.ms)}</span></div>`}).join(''):'<p class="mu">Henüz soru sorulmadı. Sorular model sayfasından sorulur.</p>')}
+function rules(){const L=D.rules_pending||[];$('#rn').textContent=L.length>1?L.length+' öneri':'';
+put('#rules',L.length?L.map(x=>`<div class="rl"><p>${esc(x.rule.name)}</p><p class="mu">${esc(Object.entries(x.rule).filter(([k])=>k!='name').map(([k,v])=>k+': '+(VAL[v]||v)).join(', '))}</p><div class="bt"><button class="solid" data-a="approve" data-r="${esc(x.run)}" data-i="${esc(x.id)}">Onayla</button><button class="ghost" data-a="reject" data-r="${esc(x.run)}" data-i="${esc(x.id)}">Reddet</button></div></div>`).join(''):'<p class="mu">Bekleyen öneri yok.</p>');
+const N=D.notes||[];$('#nw').hidden=!N.length;put('#notes',N.map(n=>`<span class="mu">${n.track_id!=null?'İz '+esc(n.track_id):'Genel'}</span><span>${esc(n.text)}</span>`).join(''))}
+$('#rules').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const row=b.closest('.bt').querySelectorAll('button');row.forEach(x=>x.disabled=true);$('#re').textContent='';
+try{const r=await fetch(`/api/run/${b.dataset.r}/rules/${b.dataset.i}/${b.dataset.a}`,{method:'POST'});if(!r.ok)throw 0}catch(_){$('#re').textContent='Karar kaydedilemedi, tekrar dene.'}await load();row.forEach(x=>x.disabled=false)};
+function gpu(){const v=D.vram,g=D.gpu;if(!v){$('#gu').textContent='';put('#bar','');$('#bar').hidden=true;put('#key','Ekran kartı bilgisi alınamıyor.');return}
+$('#bar').hidden=false;$('#gu').textContent=`${gb(v.used_mb)} / ${gb(v.total_mb)} GB`;$('#gu').title=g?g.name:'';
+const P=[['Asistan',v.slm_mb,'#2F3236'],['Dedektör ve sınıflandırıcı',v.airwatch_mb,'#7B7F84'],['Diğer',v.other_mb,'#B4B8BC']].filter(p=>p[1]);
+put('#bar',P.map(p=>`<i style="width:${p[1]/v.total_mb*100}%;background:${p[2]}"></i>`).join('')+'<i class="fr"></i>');
+put('#key',P.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} <b>${gb(p[1])} GB</b></span>`).join('')+`<span><i class="fr"></i>Boş <b>${gb(v.total_mb-v.used_mb)} GB</b></span>`)}
+/* bağlantı formu: asistan koparsa kendiliğinden açılır */
+function openForm(b,who){edit=b?who:null;$('#cf').hidden=!b;$('#cc').hidden=b;$('#cr').textContent='';if(b){$('#u').value=D.llm.config.base_url;$('#mm').value=D.llm.config.model}}
+let shut=false;
+function conn(){const c=D.llm.config,ok=(D.llm.status||{}).ok;$('#ca').textContent=c.model+', '+String(c.base_url).replace(/^https?:\/\//,'').replace(/\/v1\/?$/,'');
+if(ok)shut=false;if(!ok&&!edit&&!shut)openForm(true,'auto');if(ok&&edit=='auto')openForm(false)}
+$('#ce').onclick=()=>{openForm(true,'user');$('#u').focus()};$('#cx').onclick=()=>{shut=true;openForm(false)};
+$('#cf').oninput=()=>{edit='user'};
+$('#cf').onsubmit=async e=>{e.preventDefault();const b=$('#sv');b.disabled=true;$('#cr').textContent='';
+try{const r=await fetch('/api/llm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base_url:$('#u').value,model:$('#mm').value})});if(!r.ok)throw 0;await load();if((D.llm.status||{}).ok)openForm(false);else $('#cr').textContent='Kaydedildi, ama bu adresten yanıt gelmiyor.'}
+catch(_){$('#cr').textContent='Kaydedilemedi, tekrar dene.'}b.disabled=false};
+
+async function load(){try{const r=await fetch('/api/dashboard');if(!r.ok)throw 0;D=await r.json();lost=false}catch(e){lost=true;status();return}
+status();flow();questions();rules();gpu();conn()}
 load();setInterval(load,3000);
 </script>
 </body>
