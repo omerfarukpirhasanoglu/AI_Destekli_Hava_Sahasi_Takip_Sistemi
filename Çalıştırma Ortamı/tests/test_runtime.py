@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 tmp = Path(tempfile.mkdtemp())
-os.environ.update(AIRWATCH_SCENARIOS=str(tmp / "scn"), AIRWATCH_RUNS=str(tmp / "runs"), AIRWATCH_LLM_FILE=str(tmp / "llm.json"), AIRWATCH_AGENT="legacy", AIRWATCH_NO_WARMUP="1")
+os.environ.update(GOZCU_SCENARIOS=str(tmp / "scn"), GOZCU_RUNS=str(tmp / "runs"), GOZCU_LLM_FILE=str(tmp / "llm.json"), GOZCU_AGENT="legacy", GOZCU_NO_WARMUP="1")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import cv2, numpy as np

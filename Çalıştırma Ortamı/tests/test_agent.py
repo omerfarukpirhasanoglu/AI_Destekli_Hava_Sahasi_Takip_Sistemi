@@ -5,9 +5,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-os.environ["AIRWATCH_LLM_FILE"] = str(Path(tempfile.mkdtemp()) / "llm.json")
-os.environ["AIRWATCH_NO_WARMUP"] = "1"
-os.environ["AIRWATCH_AGENT"] = "legacy"                            # bu dosya eski araç döngüsünü sınar; niyet hattı: test_assistant.py
+os.environ["GOZCU_LLM_FILE"] = str(Path(tempfile.mkdtemp()) / "llm.json")
+os.environ["GOZCU_NO_WARMUP"] = "1"
+os.environ["GOZCU_AGENT"] = "legacy"                            # bu dosya eski araç döngüsünü sınar; niyet hattı: test_assistant.py
 g = runpy.run_path(str(ROOT / "tests" / "test_app.py"))            # sentetik veri seti + sunucu (test_app testleri de koşar)
 c, body, LIVE = g["c"], g["body"], g["LIVE"]
 

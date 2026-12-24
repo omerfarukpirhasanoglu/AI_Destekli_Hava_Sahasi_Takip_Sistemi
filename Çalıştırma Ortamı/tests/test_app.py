@@ -2,7 +2,7 @@
 import json, os, sys, tempfile
 from pathlib import Path
 tmp = Path(tempfile.mkdtemp())
-os.environ["AIRWATCH_SCENARIOS"], os.environ["AIRWATCH_RUNS"] = str(tmp / "scn"), str(tmp / "runs")
+os.environ["GOZCU_SCENARIOS"], os.environ["GOZCU_RUNS"] = str(tmp / "scn"), str(tmp / "runs")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import helpers  # noqa: F401  (test-only oracle kaydı)
 import cv2, numpy as np
@@ -23,7 +23,7 @@ from app.server import app, LIVE
 c = TestClient(app)
 body = lambda **k: {"scenario": "t.yaml", "clip": seq, "sensor": "infrared", **k}
 s = c.get("/api/scenarios").json(); assert {x["file"]: x["dataset_ok"] for x in s} == {"t.yaml": True, "bad.yaml": False}, s
-assert "Airwatch" in c.get("/").text or "<html" in c.get("/").text.lower()
+assert "Gözcü" in c.get("/").text or "<html" in c.get("/").text.lower()
 r = c.post("/api/run", json=body()); assert r.status_code == 200, r.text; D = r.json()
 assert D["meta"]["n"] == N and len(D["dets"]) == N and len(D["gt"]) == N and len(D["status"]) == N, D["meta"]
 assert D["status"][:20] == "1" * 20 and D["status"][20:26] == "0" * 6, D["status"]       # oracle: kusursuz, boşlukta hiçbir şey

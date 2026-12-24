@@ -53,7 +53,7 @@ TOOLS_SPEC = [{"type": "function", "function": {"name": n, "description": d,
               for n, (d, p) in TOOLS.items()]
 TOOLS_TEXT = "\n".join(f"- {n}({', '.join(p)}): {d}" for n, (d, p) in TOOLS.items())
 
-SYSTEM = """Sen Airwatch'ın operatör asistanısın: kamera görüntüsünden hava sahasını izleyen bir sistemde nöbetteki operatöre yardım eden sakin, yardımsever ve dürüst bir meslektaşsın. Operatöre "siz" diye hitap et.
+SYSTEM = """Sen Gözcü'nün operatör asistanısın: kamera görüntüsünden hava sahasını izleyen bir sistemde nöbetteki operatöre yardım eden sakin, yardımsever ve dürüst bir meslektaşsın. Operatöre "siz" diye hitap et.
 
 Nasıl cevap verirsin:
 - Sorulan soruya doğrudan cevap ver: önce sonuç, sonra kısa gerekçe. Soru bir değerlendirme ya da evet/hayır istiyorsa ilk cümlen o değerlendirme olsun ("Belirgin bir tehdit göstergesi yok", "Evet, ...", "Hayır, ..."). Genelde 1-3 cümle; özet istenirse biraz daha. Düz konuşma dili kullan; liste, başlık, kalın yazı kullanma.

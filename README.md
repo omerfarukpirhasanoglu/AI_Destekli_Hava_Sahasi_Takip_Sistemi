@@ -298,7 +298,7 @@ pip install -r "Çalıştırma Ortamı/requirements.txt"
 ollama create gemma4-q4 -f Modelfile
 ```
 
-`google_gemma-4-E2B-it-Q4_K_M.gguf` boyutu nedeniyle depoda yoktur; Gemma 4 E2B'nin Q4_K_M nicemli GGUF sürümünü proje köküne bu adla koy.
+`google_gemma-4-E2B-it-Q4_K_M.gguf`  Gemma 4 E2B'nin Q4_K_M nicemli GGUF sürümünü proje köküne bu adla koy. LLM dosyası büyük olduğundan repoda yok. Herkesten kuantizasyon yapmasını bekleyemem o yüzden hazır GGUF indirmek en iyi çözüm.
 
 Model dosyaları depoda hazır gelir:
 `All_Trained_Detectors_and_Reports/onnx/{ir_onnx,vis_onnx}.onnx` ve `All_Trained_Classification_Models_and_Reports/onnx/classifier.onnx`.
@@ -307,8 +307,8 @@ Model dosyaları depoda hazır gelir:
 
 ```bash
 cd "Çalıştırma Ortamı"
-ollama serve &                                   # dil modeli sunucusu
-python -m uvicorn app.server:app --port 8000     # http://127.0.0.1:8000
+ollama serve &
+python -m uvicorn app.server:app --port 8000
 ```
 
 `http://127.0.0.1:8000` ana ekranı, `/dashboard.html` sistem haritasını açar. Sınıflandırıcıyı denemek için Ayarlar'dan **visible** sensörlü bir klip seç.
@@ -316,10 +316,10 @@ python -m uvicorn app.server:app --port 8000     # http://127.0.0.1:8000
 ### Başsız koşu, değerlendirme ve testler
 
 ```bash
-python -m sim.run_scenario scenarios/ornek.yaml --out runs/ornek     # arayüzsüz tam senaryo
-python -m sim.eval_agent runs/ornek --now active                      # asistan değerlendirmesi
-python -m sim.eval_agent runs/ornek --suites holdout2,redteam_holdout # yalnız görülmemiş setler
-python -m sim.eval_agent runs/ornek --rescore rapor.json              # kayıtlı cevapları yeniden puanla
+python -m sim.run_scenario scenarios/ornek.yaml --out runs/ornek
+python -m sim.eval_agent runs/ornek --now active
+python -m sim.eval_agent runs/ornek --suites holdout2,redteam_holdout
+python -m sim.eval_agent runs/ornek --rescore rapor.json
 
 for t in test_sim test_app test_agent test_runtime test_assistant; do python tests/$t.py; done
 ```

@@ -34,21 +34,21 @@ from sim.sources import SequenceSource, find_seq_dir
 from sim.tracker import IdAlloc
 
 ROOT = Path(__file__).resolve().parents[1]
-SCN_DIR = Path(os.environ.get("AIRWATCH_SCENARIOS", ROOT / "scenarios"))
-RUNS = Path(os.environ.get("AIRWATCH_RUNS", ROOT / "runs" / "ui"))
+SCN_DIR = Path(os.environ.get("GOZCU_SCENARIOS", ROOT / "scenarios"))
+RUNS = Path(os.environ.get("GOZCU_RUNS", ROOT / "runs" / "ui"))
 MAX_RUNS = 4
 SENSORS = ("infrared", "visible")
-app = FastAPI(title="Airwatch")
+app = FastAPI(title="Gözcü")
 LIVE = OrderedDict()
-LLM_FILE = Path(os.environ.get("AIRWATCH_LLM_FILE", Path(__file__).with_name("llm_config.json")))
-LLM_CFG = {"base_url": os.environ.get("AIRWATCH_LLM_URL", "http://127.0.0.1:11434/v1"), "model": os.environ.get("AIRWATCH_LLM_MODEL", "gemma4-q4"), "temperature": 0.0, "think": False}
+LLM_FILE = Path(os.environ.get("GOZCU_LLM_FILE", Path(__file__).with_name("llm_config.json")))
+LLM_CFG = {"base_url": os.environ.get("GOZCU_LLM_URL", "http://127.0.0.1:11434/v1"), "model": os.environ.get("GOZCU_LLM_MODEL", "gemma4-q4"), "temperature": 0.0, "think": False}
 if LLM_FILE.exists():
     try:
         LLM_CFG.update(json.loads(LLM_FILE.read_text(encoding="utf-8")))
     except ValueError:
         pass
 CHAT_LOG, TOOL_STATS, _PING = deque(maxlen=50), {}, {"t": 0.0, "v": None}
-AGENT_MODE = os.environ.get("AIRWATCH_AGENT") or LLM_CFG.get("agent", "assistant")
+AGENT_MODE = os.environ.get("GOZCU_AGENT") or LLM_CFG.get("agent", "assistant")
 AGENT_LABEL = "assistant (model konuşur, kod olguyu verir ve korur) | legacy (eski araç döngüsü)"
 PLANNED = []
 
@@ -373,14 +373,14 @@ def llm_get():
 
 def _warmup_bg():
 
-    if LLM_CFG.get("warmup", True) and not os.environ.get("AIRWATCH_NO_WARMUP"):
+    if LLM_CFG.get("warmup", True) and not os.environ.get("GOZCU_NO_WARMUP"):
         threading.Thread(target=lambda: (_llm(timeout=120).warmup(LLM_CFG.get("keep_alive", -1)), _PING.update(v=None)), daemon=True).start()
 
 
 @app.on_event("startup")
 def _startup():
     _warmup_bg()
-    if not os.environ.get("AIRWATCH_NO_WARMUP"):
+    if not os.environ.get("GOZCU_NO_WARMUP"):
         threading.Thread(target=lambda: track_classifier.get_classifier() if track_classifier.model_path().exists() else None, daemon=True).start()
 
 
@@ -670,7 +670,7 @@ def dashboard():
     vram = None
     if gpu:
         own = gpu.get("self_mb") or 0
-        vram = {"total_mb": gpu["mem_total_mb"], "used_mb": gpu["mem_used_mb"], "slm_mb": slm_mb, "airwatch_mb": own or None,
+        vram = {"total_mb": gpu["mem_total_mb"], "used_mb": gpu["mem_used_mb"], "slm_mb": slm_mb, "gozcu_mb": own or None,
                 "other_mb": max(0, gpu["mem_used_mb"] - (slm_mb or 0) - own)}
     cst = TOOL_STATS.get("classify_track", {"calls": 0, "ms": 0.0})
     classifier = {**track_classifier.status(), "calls": cst["calls"], "avg_ms": round(cst["ms"] / cst["calls"], 1) if cst["calls"] else None}

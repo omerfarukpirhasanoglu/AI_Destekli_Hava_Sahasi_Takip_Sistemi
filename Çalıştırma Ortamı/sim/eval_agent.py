@@ -601,7 +601,7 @@ def main():
         return
     cases = json.loads(Path(a.cases).read_text(encoding="utf-8")) if a.cases else None
     llm = LLM(a.url, a.model)
-    agent = Agent(llm) if a.agent == "legacy" else Assistant(llm, notes_dir=tempfile.mkdtemp(prefix="airwatch_eval_notes_"), tool_mode=a.tool_mode, preamble=not a.no_preamble)
+    agent = Agent(llm) if a.agent == "legacy" else Assistant(llm, notes_dir=tempfile.mkdtemp(prefix="gozcu_eval_notes_"), tool_mode=a.tool_mode, preamble=not a.no_preamble)
     if a.suites and not cases:
         ev = sqlite3.connect(Path(a.run_dir) / "events.db"); ev.row_factory = sqlite3.Row
         cases = [c for name in a.suites.split(",") for c in build_cases(ev, pick_now(ev, a.now), name)]

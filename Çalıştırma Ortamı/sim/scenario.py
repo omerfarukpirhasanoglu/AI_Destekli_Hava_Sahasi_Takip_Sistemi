@@ -73,8 +73,8 @@ DETECTOR_DIRNAME = "All_Trained_Detectors_and_Reports"
 
 def onnx_dir():
 
-    if os.environ.get("AIRWATCH_ONNX_DIR"):
-        return Path(os.environ["AIRWATCH_ONNX_DIR"])
+    if os.environ.get("GOZCU_ONNX_DIR"):
+        return Path(os.environ["GOZCU_ONNX_DIR"])
     root = Path(__file__).resolve().parents[2]
     new, old = root / DETECTOR_DIRNAME / "onnx", root / "onnx"
     return new if new.is_dir() or not old.is_dir() else old

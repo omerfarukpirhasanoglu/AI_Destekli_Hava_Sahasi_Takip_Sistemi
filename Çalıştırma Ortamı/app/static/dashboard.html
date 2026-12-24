@@ -154,7 +154,7 @@ $('#rules').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)r
 try{const r=await fetch(`/api/run/${b.dataset.r}/rules/${b.dataset.i}/${b.dataset.a}`,{method:'POST'});if(!r.ok)throw 0}catch(_){$('#re').textContent='Karar kaydedilemedi, tekrar dene.'}await load();row.forEach(x=>x.disabled=false)};
 function gpu(){const v=D.vram,g=D.gpu;if(!v){$('#gu').textContent='';put('#bar','');$('#bar').hidden=true;put('#key','Ekran kartı bilgisi alınamıyor.');return}
 $('#bar').hidden=false;$('#gu').textContent=`${gb(v.used_mb)} / ${gb(v.total_mb)} GB`;$('#gu').title=g?g.name:'';
-const P=[['Asistan',v.slm_mb,'#2F3236'],['Dedektör ve sınıflandırıcı',v.airwatch_mb,'#7B7F84'],['Diğer',v.other_mb,'#B4B8BC']].filter(p=>p[1]);
+const P=[['Asistan',v.slm_mb,'#2F3236'],['Dedektör ve sınıflandırıcı',v.gozcu_mb,'#7B7F84'],['Diğer',v.other_mb,'#B4B8BC']].filter(p=>p[1]);
 put('#bar',P.map(p=>`<i style="width:${p[1]/v.total_mb*100}%;background:${p[2]}"></i>`).join('')+'<i class="fr"></i>');
 put('#key',P.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} <b>${gb(p[1])} GB</b></span>`).join('')+`<span><i class="fr"></i>Boş <b>${gb(v.total_mb-v.used_mb)} GB</b></span>`)}
 /* bağlantı formu: asistan koparsa kendiliğinden açılır */

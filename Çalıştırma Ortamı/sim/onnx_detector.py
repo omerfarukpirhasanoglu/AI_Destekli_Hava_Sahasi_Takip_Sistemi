@@ -22,7 +22,7 @@ def _nvidia_roots():
         p = Path(sysconfig.get_paths()[key]) / "nvidia"
         if p.is_dir():
             roots.append(p)
-    for extra in os.environ.get("AIRWATCH_NVIDIA_DIR", "").split(os.pathsep):
+    for extra in os.environ.get("GOZCU_NVIDIA_DIR", "").split(os.pathsep):
         if extra and Path(extra).is_dir():
             roots.append(Path(extra))
     return roots

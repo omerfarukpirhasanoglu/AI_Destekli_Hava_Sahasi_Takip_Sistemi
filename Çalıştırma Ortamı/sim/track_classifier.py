@@ -55,8 +55,8 @@ def _temp(P, T):
 
 
 def model_path():
-    if os.environ.get("AIRWATCH_CLASSIFIER"):
-        return Path(os.environ["AIRWATCH_CLASSIFIER"])
+    if os.environ.get("GOZCU_CLASSIFIER"):
+        return Path(os.environ["GOZCU_CLASSIFIER"])
     return Path(__file__).resolve().parents[2] / CLASSIFIER_DIRNAME / "onnx" / "classifier.onnx"
 
 
@@ -160,7 +160,7 @@ def _meta(con):
 
 
 def dataset_roots():
-    env = os.environ.get("AIRWATCH_DATASET_ROOTS")
+    env = os.environ.get("GOZCU_DATASET_ROOTS")
     roots = [Path(x) for x in env.split(os.pathsep) if x] if env else []
     here = Path(__file__).resolve()
     return roots + [here.parents[1] / "scenarios" / "klipler", here.parents[2] / "drone detect"]

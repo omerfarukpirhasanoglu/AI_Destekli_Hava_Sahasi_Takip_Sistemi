@@ -45,7 +45,7 @@ class LLM:
 
     def _body(self, messages, max_tokens, **extra):
         body = {"model": self.model, "messages": messages, "temperature": self.temp,
-                "max_tokens": max_tokens or int(os.environ.get("AIRWATCH_MAX_TOKENS", "1024")), "stream": False, **extra}
+                "max_tokens": max_tokens or int(os.environ.get("GOZCU_MAX_TOKENS", "1024")), "stream": False, **extra}
         if not self.think:
             body["reasoning_effort"] = "none"
         return body
